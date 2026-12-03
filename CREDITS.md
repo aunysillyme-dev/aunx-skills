@@ -14,3 +14,5 @@ Creator credit applies to ideas and techniques as well as code. The aunx-skills 
 | Kahn's topological sort (1962), the critical path method by Kelley and Walker (1959), Brent's work and span bound (1974), and Anthropic's [Building effective agents](https://www.anthropic.com/research/building-effective-agents) patterns | Published techniques | Decompose plugin: wave layering, the critical path, the illustrative speedup bound and parallel worker patterns. Ideas only, no code copied. Full table in [plugins/aunx-decompose/CREDITS.md](plugins/aunx-decompose/CREDITS.md). |
 
 The remaining packs present original generic workflows by Auny LLC: Absence Check, Instruction Weight, Rename Sweep, Ticket Gate, Client Work to Template, and Retro to Rules. No private implementation, records, or infrastructure are required to use them. The icons are original vector drawings created for this repository, using system typography with no font files bundled.
+
+The README section headings use outlines from [Departure Mono](https://departuremono.com/) by Helena Zhang, copyright 2022–2024 (SIL Open Font License 1.1).
