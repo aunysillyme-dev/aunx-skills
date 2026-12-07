@@ -18,7 +18,7 @@ Version 0.2.0 adds **unit maps**, a fuller planning method:
 8. Pick a model and a machine per unit with a written method: type first, then speed, family spread within a wave, context as a scored key, effort set apart from tier, and the smallest machine that fits.
 9. Print one plan table with the waves, the critical path and clause coverage.
 
-The simpler step plans from 0.1.0 still work unchanged.
+The simpler step plans from 0.1.0 are still supported after updating any old `ship` kind to `pr`.
 
 ## When to use it
 
@@ -60,6 +60,8 @@ npx aunx-decompose install --agent all
 | `qwen` | `~/.qwen/skills` | `.qwen/skills` |
 
 `--force` replaces an existing copy. `npx aunx-decompose check --plan plan.json` runs the checker without installing anything.
+
+Antigravity support, the `COPILOT_HOME` override for Copilot user installs, and rollback after a failed forced reinstall start in 0.4.0. Check the [published npm version](https://www.npmjs.com/package/aunx-decompose) before using these features through `npx`. From `plugins/aunx-decompose` in this checkout, use `node bin/aunx-decompose.mjs install --agent antigravity` to install for Antigravity.
 
 ### From skills.sh
 
@@ -159,7 +161,7 @@ Actual output, exit 0:
 Each outer array entry is a wave. Independent steps share a wave; every
 prerequisite finishes in an earlier wave. Resource and tool availability still
 limit execution. Bundled card recipes are `build`, `fix`, `research`, `read`,
-and `audit`. Set `ship: no` or `push: no` in a card to omit shipping.
+and `audit`. Set `push: no` to omit the publishing step across versions, or set `pr: no` with 0.4.0 and later. When migrating a saved plan to 0.4.0, update the old `ship` step kind and card flag to `pr`.
 
 For a custom plan, create a fresh temporary directory:
 
@@ -216,7 +218,7 @@ saving again.
 | `code` | Make scoped changes. |
 | `test-run` | Run the specified checks. |
 | `audit-needed` | Decide whether an audit is needed. |
-| `ship` | Prepare an authorized release operation. |
+| `pr` | Prepare the pull request steps, subject to the user’s authorization. |
 | `reproduce` | Reproduce an issue. |
 | `search` | Find evidence. |
 | `fetch` | Retrieve sources. |
@@ -225,7 +227,7 @@ saving again.
 | `read` | Read supplied material. |
 | `audit` | Review supplied material. |
 
-Only `code` and `ship` are write kinds. Their `paths` must be absolute and
+Only `code` and `pr` are write kinds. Their `paths` must be absolute and
 disjoint across steps. Tool names describe required capabilities, not installed
 integrations. Bundled search and fetch steps request `web`.
 
