@@ -4,7 +4,7 @@
 
 ![A 14-second tour of Decompose: the ask split into clauses, units grouped into parallel waves by real data edges, the checker printing PLAN valid with the advisor gate and critical path, the checks that reject bad plans, and the closing card with the npm install command.](https://raw.githubusercontent.com/aunysillyme-dev/aunx-decompose/main/docs/aunx-decompose-trailer.gif)
 
-Decompose is a plugin and agent skill that breaks a task into the smallest units that can each be checked, and shows which units can run at the same time. It installs in Claude Code, Codex CLI, Gemini CLI, Cursor, GitHub Copilot CLI, OpenCode, Qwen Code and Hermes Agent. Your agent writes the plan. A Python helper that uses only the standard library checks it. Python 3.8+ is enough. No API keys or Python packages needed.
+Decompose is a plugin and agent skill that breaks a task into the smallest units that can each be checked, and shows which units can run at the same time. It installs in Claude Code, Codex CLI, Gemini CLI, Antigravity, Cursor, GitHub Copilot CLI, OpenCode, Qwen Code and Hermes Agent. Your agent writes the plan. A Python helper that uses only the standard library checks it. Python 3.8+ is enough. No API keys or Python packages needed.
 
 Version 0.2.0 adds **unit maps**, a fuller planning method:
 
@@ -54,9 +54,10 @@ npx aunx-decompose install --agent all
 | `claude` | `~/.claude/skills` | `.claude/skills` |
 | `codex` | `~/.agents/skills` | `.agents/skills` |
 | `gemini` | `~/.gemini/skills` | `.gemini/skills` |
+| `antigravity` (0.4.0+) | `~/.gemini/config/skills` | `.agent/skills` |
 | `cursor` | `~/.cursor/skills` | `.cursor/skills` |
 | `opencode` | `~/.config/opencode/skills` | `.opencode/skills` |
-| `copilot` | `~/.copilot/skills` | `.github/skills` |
+| `copilot` | `$COPILOT_HOME/skills` (0.4.0+), otherwise `~/.copilot/skills` | `.github/skills` |
 | `qwen` | `~/.qwen/skills` | `.qwen/skills` |
 
 `--force` replaces an existing copy. `npx aunx-decompose check --plan plan.json` runs the checker without installing anything.
@@ -109,7 +110,7 @@ Clause coverage:
   C3 (recommend one): S4
 ```
 
-The advisor gate fired because S1 is read by three units. The bundled `patch.json` is a sample review: it splits S4 into a draft and a citation check. Apply it with `--apply-patch skills/decompose/examples/patch.json`. Add `--json` for machine-readable output. The model, machine and runner-up columns stay empty until you pick them by the method in [references/picking.md](skills/decompose/references/picking.md).
+The advisor gate fired because S1 is read by three units. The bundled `patch.json` is a sample review: it splits S4 into a draft and a citation check. Apply it with `--apply-patch skills/decompose/examples/patch.json`. Save the reviewed plan with `--json`. Add model and machine picks to that file, then run `--plan` on it again without reapplying the patch. A change to the plan structure or planning settings triggers a fresh review check. In saved JSON, edit `requested_importance` to set a minimum or use `null` to clear it. The checker recalculates `importance` from the request and reader count. The model, machine and runner-up columns stay empty until you pick them by the method in [references/picking.md](skills/decompose/references/picking.md).
 
 Unit map exit codes: `0` valid, `2` every error listed, including unknown types or speeds, clause gaps, false or missing edges, cycles, substeps more than one level deep, and overlapping writes between units that could run at the same time. Dispatch and gate thresholds live under `plan_defaults` in the bundled `recipes.json`; override any of them in your own recipe store.
 
@@ -255,11 +256,11 @@ Two steps that write to the same file, or to a parent and a child path. Paths ar
 
 ### Which agents does it support?
 
-Claude Code, Codex CLI, Gemini CLI, Cursor and GitHub Copilot CLI as a plugin or extension, and OpenCode and Qwen Code as a skill. Hermes Agent packaging is included, and its catalog listing is pending. Any other agent that reads SKILL.md files and can run Python 3.8 can use the skill too. The Claude Code, Codex CLI, Gemini CLI and Copilot CLI packages are installed and checked with each agent's own CLI. Cursor, OpenCode and Qwen Code follow each agent's published format.
+Claude Code, Codex CLI, Gemini CLI, Cursor and GitHub Copilot CLI as a plugin or extension, and Antigravity (0.4.0+), OpenCode and Qwen Code as a skill. Hermes Agent packaging is included, and its catalog listing is pending. Any other agent that reads SKILL.md files and can run Python 3.8 can use the skill too. The Claude Code, Codex CLI, Gemini CLI and Copilot CLI packages are installed and checked with each agent's own CLI. Cursor, OpenCode and Qwen Code follow each agent's published format.
 
 ### How do I install it with npm or skills.sh?
 
-Run `npx aunx-decompose install` to copy the skill to `~/.claude/skills/decompose`, add `--agent <name>` for Codex, Gemini CLI, Cursor, OpenCode, Copilot CLI or Qwen Code, or run `npx skills add aunysillyme-dev/aunx-skills --skill decompose` to install it from skills.sh into the agent you pick. All of them install the same skill as the plugin.
+Run `npx aunx-decompose install` to copy the skill to `~/.claude/skills/decompose`, add `--agent <name>` for Codex, Gemini CLI, Antigravity (0.4.0+), Cursor, OpenCode, Copilot CLI or Qwen Code, or run `npx skills add aunysillyme-dev/aunx-skills --skill decompose` to install it from skills.sh into the agent you pick. Check the package version before using a feature that requires 0.4.0.
 
 ### How is it different from plan mode or a to-do list?
 
